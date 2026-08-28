@@ -1,0 +1,90 @@
+name: tibia-7.7
+
+services:
+
+  database:
+    image: mysql:8.0 # Evite 'latest'; fixe a versão compatível com seu schema
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-otserv}
+      MYSQL_USER: ${MYSQL_USER:-otserv}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-password}
+    ports:
+      # Amarra apenas no localhost se precisar acessar do host; remova se não for necessário
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./files/querymanager/otserv_schema_data.sql:/docker-entrypoint-initdb.d/otserv_schema_data.sql:ro
+    networks:
+      - tibia
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  querymanager:
+    build:
+      context: .
+      dockerfile: docker/querymanager/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      tibia:
+        ipv4_address: 172.18.0.4
+    healthcheck:
+      # Verifica se a porta está escutando dentro do container
+      test: ["CMD-SHELL", "timeout 1 bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/17778' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  login:
+    build:
+      context: .
+      dockerfile: docker/login/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+      querymanager:
+        condition: service_healthy
+    ports:
+      - "7171:7171"
+    networks:
+      - tibia
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/7171' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  tibiagame:
+    init: true
+    build:
+      context: .
+      dockerfile: docker/tibiagame/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+      querymanager:
+        condition: service_healthy
+      login:
+        condition: service_healthy
+    ports:
+      - "7172:7172"
+    networks:
+      - tibia
+
+volumes:
+  mysql_data:
+
+networks:
+  tibia:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
