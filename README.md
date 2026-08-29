@@ -33,7 +33,7 @@ git clone https://github.com/JefAlive/tibia-classic.git
 ### 2. Baixar os arquivos hackeados do 7.7
 
 ```bash
-wget https://download1076.mediafire.com/fl96zgc9bvxguhQPKB2mTdfgNhFY55IV-FJ_qjx-gld6qCXfAjxAzX_JUaXicMx6ewlAYFYKXuXnjSIN2NGIfBE2AOORR_QguhC2FCu2n9sP0WZcsGtVs1GGuAi1U_o_5CGj_UM-utPFDsQ3QYVD0F_K_NQjnZaVV3a5uSWmQCGC9w/yg73thyiv6iveu0/RealTibia77Files.zip
+wget https://download1076.mediafire.com/o721r9908nagemBPpWN6ek7P6HprEHvdeePvf8SrVFbZx43GEkTWMIon2wWFmf1Z00yz-FJBd5kBSAw-dGWFztsYv0CV5TDG5kMedOa9J6Cqk0v7uu_cAWGtlyYlQHhIfQLgikIziX-ORYrTR0dmZ-pRSKPSlPckYCoiZtLwx8aXyA/yg73thyiv6iveu0/RealTibia77Files.zip
 ```
 
 ### 3. Juntar os arquivos
