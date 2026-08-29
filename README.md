@@ -11,7 +11,7 @@ Se você está no **Windows**, o projeto roda através do **WSL 2 (Ubuntu)**.
 
 1. Abra o **PowerShell como Administrador** e execute:
    ```powershell
-   wsl --install
+   wsl --install -d Ubuntu
    ```
 2. Reinicie o computador.
 3. Abra o **Ubuntu** pelo menu Iniciar, defina seu usuário e senha e atualize os pacotes:
@@ -40,15 +40,7 @@ Baixe o [RealTibia77Files.zip](https://www.mediafire.com/file/yg73thyiv6iveu0/Re
 - Baixe e instale o [Tibia 7.7](https://www.tibiabr.com/?ddownload=8087) (Link confiável do TibiaBR).
 - Depois copie o `Tibia.exe` e coloque dentro da pasta `client/`.
 
-### 4. Dar permissão de execução pro runner
-
-Na raiz do projeto, execute:
-
-```
-sudo chmod +x run.sh
-```
-
-### 5. Iniciar o Painel de Controle
+### 4. Iniciar o Painel de Controle
 
 Na raiz do projeto, execute:
 ```bash

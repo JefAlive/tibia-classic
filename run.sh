@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 set -e
 
-# Garante que a execução sempre ocorra na raiz do projeto
+# Força compilação 100% Go puro em todo o script
+export CGO_ENABLED=0
+
+# Garante que a execução ocorra sempre na raiz do projeto
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_ROOT"
 
-# Cores e Estilos ANSI
+# Cores ANSI
 BOLD='\033[1m'
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -25,18 +28,35 @@ echo "  ╚═══════════════════════
 echo -e "${NC}"
 
 # ==============================================================================
-# 1. Checagem de Sistema Operacional
+# 1. Checagem de Sistema e Ferramentas Básicas (unzip, curl, git)
 # ==============================================================================
-echo -e "${BLUE}[1/5] Verificando Sistema Operacional...${NC}"
+echo -e "${BLUE}[1/5] Verificando Sistema e Ferramentas Básicas...${NC}"
 if [ -f /etc/os-release ]; then
     . /etc/os-release
     echo -e "      Detectado: ${BOLD}$NAME ($VERSION_ID)${NC}"
 fi
 
+# Instala ferramentas essenciais se não existirem
+needed_tools=()
+
+for tool in unzip unrar curl git build-essential libc6-dev linux-libc-dev; do
+    if ! dpkg -s "$tool" &> /dev/null; then
+        needed_tools+=("$tool")
+    fi
+done
+
+if [ ${#needed_tools[@]} -gt 0 ]; then
+    echo -e "${YELLOW}      Instalando pacotes essenciais (${needed_tools[*]})...${NC}"
+    sudo apt update
+    sudo apt install -y "${needed_tools[@]}"
+fi
+echo -e "${GREEN}✔ Ferramentas essenciais prontas.${NC}"
+
 # ==============================================================================
-# 2. Checagem do Docker Engine
+# 2. Checagem do Docker Engine e Permissões sem Sudo
 # ==============================================================================
 echo -e "\n${BLUE}[2/5] Verificando Docker Engine...${NC}"
+
 if ! command -v docker &> /dev/null; then
     echo -e "${YELLOW}      Docker não encontrado. Instalando automaticamente via apt...${NC}"
     sudo apt update && sudo apt install -y docker.io
@@ -46,18 +66,25 @@ else
     echo -e "${GREEN}✔ Docker CLI encontrado.${NC}"
 fi
 
-# Inicia o serviço do Docker se estiver parado
+# Inicia o serviço do Docker caso esteja parado
 if ! docker info &> /dev/null; then
     echo -e "${YELLOW}      Iniciando daemon do Docker...${NC}"
     sudo service docker start 2>/dev/null || sudo systemctl start docker 2>/dev/null || true
-    
-    if ! docker info &> /dev/null; then
-        echo -e "${RED}✘ Sem permissão no socket do Docker ou serviço offline.${NC}"
-        echo -e "${YELLOW}Execute: 'sudo usermod -aG docker $USER' e recarregue o terminal.${NC}"
-        exit 1
+fi
+
+# Se o usuário foi adicionado ao grupo docker mas a sessão atual ainda não reconhece,
+# o comando 'sg docker' assume o grupo imediatamente sem fechar o terminal!
+if ! docker info &> /dev/null; then
+    if id -nG "$USER" 2>/dev/null | grep -qw "docker"; then
+        echo -e "${YELLOW}      Aplicando permissão do grupo Docker na sessão atual...${NC}"
+        exec sg docker -c "bash \"$0\" \"$@\""
+    else
+        sudo usermod -aG docker "$USER"
+        echo -e "${YELLOW}      Aplicando permissão do grupo Docker...${NC}"
+        exec sg docker -c "bash \"$0\" \"$@\""
     fi
 fi
-echo -e "${GREEN}✔ Docker Daemon operacional.${NC}"
+echo -e "${GREEN}✔ Docker Daemon operacional com permissão.${NC}"
 
 # ==============================================================================
 # 3. Checagem do Docker Compose V2
@@ -70,7 +97,7 @@ fi
 echo -e "${GREEN}✔ Docker Compose V2 disponível: $(docker compose version --short).${NC}"
 
 # ==============================================================================
-# 4. Checagem do Go (Golang >= 1.21 para suportar Bubbletea moderno)
+# 4. Checagem do Go (Golang >= 1.21)
 # ==============================================================================
 echo -e "\n${BLUE}[4/5] Verificando Go (Golang >= 1.21)...${NC}"
 
@@ -89,7 +116,6 @@ if ! command -v go &> /dev/null; then
     echo -e "${YELLOW}      Compilador Go não encontrado.${NC}"
     need_go=true
 else
-    # Extrai a versão secundária (ex: de 'go1.18.1' pega 18, de 'go1.22.4' pega 22)
     GO_MINOR=$(go version 2>/dev/null | awk '{print $3}' | sed 's/go1\.//' | cut -d. -f1)
     if [ -z "$GO_MINOR" ] || [ "$GO_MINOR" -lt 21 ]; then
         echo -e "${YELLOW}      Versão do Go instalada (go1.${GO_MINOR:-?}) é incompatível (< 1.21).${NC}"
@@ -104,7 +130,7 @@ fi
 echo -e "${GREEN}✔ Go pronto: $(go version | awk '{print $3}').${NC}"
 
 # ==============================================================================
-# 5. Compilação Local com Cache da pasta /runner
+# 5. Compilação Local com CGO_ENABLED=0 (Sem dependência de compilador C)
 # ==============================================================================
 echo -e "\n${BLUE}[5/5] Verificando Runner (Bubbletea)...${NC}"
 mkdir -p "$CACHE_DIR"
@@ -125,8 +151,9 @@ if [ "$rebuild" = true ]; then
     echo -e "      ${YELLOW}📦 Baixando módulos e compilando em '$RUNNER_DIR'...${NC}"
     (
         cd "$RUNNER_DIR"
+        go env -w CGO_ENABLED=0
         go mod tidy
-        go build -ldflags="-s -w" -o "$RUNNER_BIN" .
+        go build -tags netgo -ldflags="-s -w" -o "$RUNNER_BIN" .
     )
     echo -e "${GREEN}✔ Runner compilado com sucesso!${NC}"
 else
