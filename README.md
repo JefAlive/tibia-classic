@@ -90,7 +90,7 @@ Ambiente: Ubuntu WSL • Docker Compose V2 • Pure CIP 7.7
 1. No menu do `./run.sh`, escolha **`🔨 Instalar Servidor pela Primeira Vez`** (necessário apenas no primeiro uso).
 2. Escolha **`🚀 Ligar Servidor`**.
 3. Escolha **`🎮 Configurar Tibia.exe`** para gerar o executável `client/Tibia_patched.exe` apontando para o seu servidor.
-4. Crie uma conta na opção **`👤 Criar Conta e Personagem`** (ou use a conta de teste abaixo).
+4. Crie uma conta na opção **`👤 Criar Conta e Personagem`**.
 5. Abra o arquivo **`client/Tibia_patched.exe`** no seu Windows e faça login!
 
 ## 📂 Estrutura do Projeto

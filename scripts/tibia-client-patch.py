@@ -1,7 +1,7 @@
 # tibia-client-patch.py
 
-input_file = "Tibia.exe"
-output_file = "Tibia_patched.exe"
+input_file = "client/Tibia.exe"
+output_file = "client/Tibia_patched.exe"
 
 # Use o IP do seu WSL (ou 127.0.0.1 se for conectar via localhost)
 target_ip = b"172.28.128.169"
