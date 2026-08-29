@@ -39,7 +39,7 @@ fi
 # Instala ferramentas essenciais se não existirem
 needed_tools=()
 
-for tool in unzip unrar curl git build-essential libc6-dev linux-libc-dev; do
+for tool in util-linux-extra unzip unrar curl git build-essential libc6-dev linux-libc-dev; do
     if ! dpkg -s "$tool" &> /dev/null; then
         needed_tools+=("$tool")
     fi

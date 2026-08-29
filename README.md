@@ -14,26 +14,33 @@ Se você está no **Windows**, o projeto roda através do **WSL 2 (Ubuntu)**.
    wsl --install -d Ubuntu
    ```
 2. Reinicie o computador.
-3. Abra o **Ubuntu** pelo menu Iniciar, defina seu usuário e senha e atualize os pacotes:
+3. Abra o **Ubuntu** pelo menu Iniciar, defina seu usuário e senha, depois rode esse comando para deixar o sistema atualizado:
    ```bash
-   sudo apt update && sudo apt upgrade -y
+   sudo apt update && sudo apt upgrade -y && sudo apt install unzip
    ```
 </details>
 
 ## 🚀 Instalação Rápida (Passo a Passo)
 
-### 1. Clonar o repositório
+### 1. Clonar este repositório
 
 Abra o terminal do seu **Ubuntu (WSL)** e clone o projeto:
 
 ```bash
 git clone https://github.com/JefAlive/tibia-classic.git
-cd tibia-classic
 ```
 
-### 2. Baixar os arquivos
+### 2. Baixar os arquivos hackeados do 7.7
 
-Baixe o [RealTibia77Files.zip](https://www.mediafire.com/file/yg73thyiv6iveu0/RealTibia77Files.zip/file) e extraia todo o conteúdo dentro da pasta `files/`.
+```bash
+wget https://download1076.mediafire.com/fl96zgc9bvxguhQPKB2mTdfgNhFY55IV-FJ_qjx-gld6qCXfAjxAzX_JUaXicMx6ewlAYFYKXuXnjSIN2NGIfBE2AOORR_QguhC2FCu2n9sP0WZcsGtVs1GGuAi1U_o_5CGj_UM-utPFDsQ3QYVD0F_K_NQjnZaVV3a5uSWmQCGC9w/yg73thyiv6iveu0/RealTibia77Files.zip
+```
+
+### 3. Juntar os arquivos
+
+```bash
+unzip RealTibia77Files.zip -d tibia-classic/files/.
+```
 
 ### 3. Arquivos do Client
 
@@ -44,6 +51,7 @@ Baixe o [RealTibia77Files.zip](https://www.mediafire.com/file/yg73thyiv6iveu0/Re
 
 Na raiz do projeto, execute:
 ```bash
+cd tibia-classic
 ./run.sh
 ```
 
