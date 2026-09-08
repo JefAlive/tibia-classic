@@ -1,0 +1,88 @@
+# Commands
+
+- **Get Item** - `alevo para para`
+- **Get Item** - `alevo para`
+- **Move** - `alani para`
+- **Get Experience** - `alevo cogni para`
+- **Change Data** - `aleta para`
+- **Get Skill Experience** - `alevo cogni para para`
+- **Teleport to Friend** - `alani sio para`
+- **Retrieve Friend** - `alliber sio para`
+- **Summon Wild Creature** - `alevo res para`
+- **Banish Account** - `analiber para para para`
+- **Get Position** - `aliva tera`
+- **Temple Teleport** - `omani para`
+- **Delete Account** - `omana gran liber para para`
+- **Set Namerule** - `omamo para`
+- **Create Gold** - `alevo vis para`
+- **Change Profession or Sex** - `aleta vita para`
+- **Entry in Criminal Record** - `omisa para para`
+- **Namelock** - `omana hora para`
+- **Kick Player** - `omana para`
+- **Delete Character** - `omana gran res para para`
+- **Banish IP Address** - `omana vis para para`
+- **Banish Character** - `omana res para para para`
+- **Get Quest Value** - `aliva cogni para`
+- **Set Quest Value** - `aleta cogni para para`
+- **Desintegrate Spell** - `alito tera`
+- **Levitate Gamemaster** - `alani hur para`
+- **Clear Quest Values** - `alana cogni`
+- **Kill All Creatures** - `alito mas res`
+- **Start Monsterraid** - `alevo mas res para`
+- **Sets the walking strength of the gamemaster character to [speed]. Valid values are "fast", "fastest", "slow", "normal"** - `alani [speed]`
+- **Works just like the spell "Levitate" for gamemaster characters. Valid values for the parameter [direction] are "up" and "down".** - `alani hur [direction]`
+- **Disintegrates all movable objects in front of your gamemaster character** - `alito tera`
+- **Teleports the gamemaster character to the player [name]** - `alani sio [name]`
+- **Teleports the gamemaster character to a certain point on the map called [mark]** - `alani [mark]`
+
+## Possible map marks:
+- Thais
+- Carlin
+- Ab'Dendriel
+- Rookgaard
+- Fibula
+- Kazordoon
+- Senja
+- Folda
+- Vega
+- Havoc
+- Orc
+- Minocity
+- Minoroom
+- Desert
+- Swamp
+- Home
+- Mists
+- FibulaDungeon
+- DragonIsle
+- HellsGate
+- Necropolis
+- Trollcaves
+- Elvenbane
+- Fieldofglory
+- Hills
+- Sternum
+- Northport
+- Greenshore
+- Edron
+- Stonehome
+- Camp
+- Cormaya
+- Darashia
+- Drefia
+- Venore
+- Ghostship
+- VenoreDragons
+- Shadowthorn
+- Amazons
+- KingsIsle
+- Ghostlands
+- Ankrahmun
+- Oasis
+- Marid
+- Efreet
+- PortHope
+- Banuta
+- Chor
+- Trapwood
+- Eremo
